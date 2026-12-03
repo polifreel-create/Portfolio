@@ -226,20 +226,24 @@
 <script>
 /* слайдеры: полоски как сторис — медленно заполняются и переключают слайд */
 document.querySelectorAll('[data-carousel]').forEach(function(c){
-  var tr=c.querySelector('.track'),sl=[].slice.call(tr.children),DUR=4500,i=0,t=null,vis=false;
+  var tr=c.querySelector('.track'),sl=[].slice.call(tr.children),i=0;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var bar=document.createElement('div');bar.className='sbars';bar.setAttribute('role','group');bar.setAttribute('aria-label','Слайды');
   sl.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Слайд '+(k+1));b.innerHTML='<i></i>';b.addEventListener('click',function(){show(k,true)});bar.appendChild(b)});
   c.appendChild(bar);var bs=[].slice.call(bar.children);
   var pn=c.closest('[role=tabpanel]');
-  function active(){return vis&&!(pn&&pn.hidden)&&!reduce}
-  function paint(){bs.forEach(function(b,k){b.classList.toggle('done',k<i);b.classList.toggle('on',k===i&&!active());b.classList.remove('run')});
-    if(active()){void bs[i].offsetWidth;bs[i].style.setProperty('--dur',DUR+'ms');bs[i].classList.add('run')}}
-  function show(n,scroll){i=(n+sl.length)%sl.length;if(scroll!==false)tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'});paint();
-    clearTimeout(t);if(active())t=setTimeout(function(){show(i+1)},DUR)}
+  function paint(){bs.forEach(function(b,k){
+    b.classList.toggle('done',k<i);b.classList.toggle('on',k===i);
+    b.setAttribute('aria-current',k===i?'true':'false');
+  })}
+  function show(n,scroll){
+    i=(n+sl.length)%sl.length;
+    if(scroll!==false)tr.scrollTo({left:i*tr.clientWidth,behavior:reduce?'auto':'smooth'});
+    paint();
+  }
   var st=null;tr.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var k=tr.clientWidth?Math.round(tr.scrollLeft/tr.clientWidth):0;if(k!==i)show(k,false)},120)},{passive:true});
   tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();show(i+1)}if(e.key==='ArrowLeft'){e.preventDefault();show(i-1)}});
-  new IntersectionObserver(function(e){vis=e[0].isIntersecting;show(i,false)},{threshold:.4}).observe(c);
+  paint();
   if(pn)pn.addEventListener('shown',function(){tr.scrollLeft=0;show(0,false)});
 });
 /* режимы агента: переключение схем */
@@ -326,6 +330,6 @@ document.querySelectorAll('[data-flow]').forEach(function(f){
   document.getElementById('lbX').addEventListener('click',close);addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
 </script>
-<script src="js/delight.js?v=3" defer></script>
+<script src="js/delight.js?v=4" defer></script>
 </body>
 </html>

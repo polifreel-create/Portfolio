@@ -14,14 +14,17 @@
       root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},{duration:650,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'})});
   }
   function makeBtn(){var b=document.createElement('button');b.type='button';b.className='theme-btn';b.innerHTML='<span class="ic">'+SUN+MOON+'</span><i class="star s1"></i><i class="star s2"></i><i class="star s3"></i>';label(b);b.addEventListener('click',toggle);return b}
+  var themeSwitchEnabled=false;
   // кнопка темы: на главной — в карточке «о себе», в кейсах — в строке крошек
   var me=document.querySelector('.intro .me'),cr=document.querySelector('.crumbs'),side=document.querySelector('.side');
-  if(me)me.appendChild(makeBtn()); if(cr)cr.appendChild(makeBtn());
+  if(themeSwitchEnabled&&me)me.appendChild(makeBtn());
+  if(themeSwitchEnabled&&cr)cr.appendChild(makeBtn());
   // десктоп: отдельная служебная капсула над карточкой с информацией — город, время, тема
   var util=null;
   if(side){util=document.createElement('div');util.className='util card';
     util.innerHTML='<div class="u-time"><b>Москва</b><i class="sep"></i><span class="clk">--:--:--</span></div>';
-    util.appendChild(makeBtn());side.insertBefore(util,side.firstElementChild)}
+    if(themeSwitchEnabled)util.appendChild(makeBtn());
+    side.insertBefore(util,side.firstElementChild)}
   // живой статус с часами — на главной под текстом
   var bio=document.querySelector('.intro .bio');
   if(bio){

@@ -31,7 +31,7 @@
 .finale::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;z-index:-1;
   background:radial-gradient(50% 50% at 30% 50%,rgba(255,122,48,.18),transparent 70%),radial-gradient(40% 50% at 75% 60%,rgba(63,214,140,.16),transparent 70%)}
 .finale .k{font:500 12px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.finale h2{margin:0!important;font:500 56px/1!important;letter-spacing:-.045em!important;max-width:12em}
+.finale h2:not(.contact-title){margin:0!important;font:500 56px/1!important;letter-spacing:-.045em!important;max-width:12em}
 .finale h2 em{font-style:normal;color:var(--ink-3)}
 .finale .acts{display:flex;flex-wrap:wrap;gap:10px}
 .finale .acts a{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 22px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none;
@@ -48,7 +48,7 @@
 .colophon .upd i{width:7px;height:7px;border-radius:50%;background:#2FCB6B;animation:liveDot 2.4s ease-out infinite}
 @media (max-width:760px){
   .finale{padding:32px 20px 24px;gap:20px}
-  .finale h2{font-size:34px!important}
+  .finale h2:not(.contact-title){font-size:34px!important}
   .finale .acts a{height:48px;padding:0 18px;font-size:15px;flex:1 1 auto;justify-content:center}
   .colophon .upd{margin-left:0;width:100%}
 }
@@ -255,6 +255,7 @@ img.bu.in{opacity:1;filter:none;transform:none}
 @media (max-width:760px){ .cases-track .case .media.lu-media > img{object-position:58% 50%} }
 /* «Другие работы»: превью-картинка вместо градиента */
 .works-list .w-th.w-ph{background-size:cover!important;background-position:center!important}
+.works-list .w-th.w-ph.w-th-scdoma{background-size:92% auto!important;background-color:#414343}
 /* ===== палитра: нейтральный серый фон, белые карточки, без пастельных градиентов ===== */
 :root:not([data-theme=dark]){
   --bg:#F5F5F7; --card:#FFFFFF;
@@ -503,3 +504,29 @@ img.bu.in{opacity:1;filter:none;transform:none}
 /* HR-кабинет: обложка — ноутбук на сером фоне */
 .case .media.lu-media.lu-hr{background:#ACC4D7}
 .case .media.lu-hr > img,.cases-track .case .media.lu-media.lu-hr > img{object-position:50% 50%}
+
+/* Полное описание на главной должно быть доступно и на низких экранах. */
+.intro.intro-full-bio .bio{display:flex!important}
+.intro.intro-full-bio .bio p.lead,
+.intro.intro-full-bio .bio p:not(.lead){display:block!important;margin:0}
+@media (min-width:761px){
+  .side:has(.intro-full-bio){height:auto!important;min-height:calc(100vh - 20px)!important;align-self:start}
+  .side .intro-full-bio{overflow:visible}
+}
+
+.contact-title span{display:block}
+@media (max-width:760px){ .contact-title{width:calc(100% + 12px)} }
+
+.bio-mobile{display:none}
+@media (max-width:760px){
+  .intro.intro-full-bio .bio{display:none!important}
+  .intro .bio-mobile{
+    display:block;
+    margin:18px 0 0;
+    font-size:clamp(14px, 4.3vw, 18px);
+    font-weight:600;
+    line-height:1.4;
+    letter-spacing:-.02em;
+    color:var(--ink);
+  }
+}
