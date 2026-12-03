@@ -14,7 +14,7 @@
   <meta property="og:description" content="Проектирую цифровые продукты — от исследований до интерфейсов. Сбер, Яндекс, Sisley, Лучи.">
   <meta property="og:image" content="https://polifreel-create.github.io/Portfolio/assets/img/og.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/proto.css?v=69">
+  <link rel="stylesheet" href="css/proto.css?v=70">
 </head>
 <body>
 <div class="page">
@@ -253,7 +253,7 @@
 </script>
 
 <!-- модалка «Другие работы» -->
-<div class="wk" id="wk" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="wkT">
+<div class="wk" id="wk" tabindex="-1" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="wkT">
   <div class="wk-scrim" data-close></div>
   <div class="wk-panel">
     <div class="wk-head">
@@ -292,7 +292,7 @@
     w4:{t:'Приложение для записи к врачу',m:'Mobile · 2024',imgs:[],g:'g4'}
   };
   var wk=document.getElementById('wk'),G=document.getElementById('wkG'),L=document.getElementById('wkL'),last;
-  function open(id){var w=W[id];if(!w)return;
+  function open(id,keyboard){var w=W[id];if(!w)return;
     document.getElementById('wkT').textContent=w.t;document.getElementById('wkM').textContent=w.m;document.getElementById('wkD').textContent=w.d||'';
     G.innerHTML='';
     G.classList.toggle('bt',!!w.bento);
@@ -308,9 +308,9 @@
     if(w.link){L.href=w.link;L.hidden=false}else{L.hidden=true}
     wk.querySelector('.wk-body').scrollTop=0;
     wk.classList.add('on');wk.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';
-    setTimeout(function(){wk.querySelector('.wk-x').focus()},50)}
+    (keyboard ? wk.querySelector('.wk-x') : wk).focus({preventScroll:true})}
   function close(){wk.classList.remove('on');wk.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';if(last)last.focus()}
-  document.querySelectorAll('[data-work]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();last=a;open(a.dataset.work)})});
+  document.querySelectorAll('[data-work]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();last=a;open(a.dataset.work,e.detail===0)})});
   wk.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',close)});
   addEventListener('keydown',function(e){if(e.key==='Escape'&&wk.classList.contains('on'))close()});
 })();

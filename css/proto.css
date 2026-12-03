@@ -370,6 +370,8 @@ img.bu.in{opacity:1;filter:none;transform:none}
 @media (prefers-reduced-motion:reduce){ .case .media.lu-hr .lu-soon::before{animation:none} }
 
 /* ===== «Другие работы»: бенто-раскладка как на Behance ===== */
+.wk:focus-visible{outline:none!important}
+.wk-x:focus-visible{outline-color:var(--ink)!important;border-radius:50%}
 @media (min-width:761px){
   .wk-panel:has(.wk-gal.bt){width:min(1120px,calc(100vw - 48px))}
 }
