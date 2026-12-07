@@ -515,7 +515,7 @@ img.bu.in{opacity:1;filter:none;transform:none}
 .intro.intro-full-bio .bio p:not(.lead){display:block!important;margin:0}
 @media (min-width:761px){
   .side:has(.intro-full-bio){height:auto!important;min-height:calc(100vh - 20px)!important;align-self:start}
-  .side .intro-full-bio{overflow:visible}
+  .side .intro.intro-full-bio{flex:none!important;height:auto!important;max-height:none!important;overflow:visible}
 }
 
 .contact-title span{display:block}
