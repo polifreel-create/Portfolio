@@ -519,7 +519,7 @@ img.bu.in{opacity:1;filter:none;transform:none}
 }
 
 .contact-title span{display:block}
-@media (max-width:760px){ .contact-title{width:calc(100% + 12px)} }
+@media (max-width:760px){ #contact.finale{display:none} }
 
 .bio-mobile{display:none}
 @media (max-width:760px){
